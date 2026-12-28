@@ -60,7 +60,7 @@ pipeline {
                      body: "See ${env.BUILD_URL}console")
         }
         always {
-            sh 'docker logout; docker image prune -af --filter until=1h'
+            sh 'docker logout; docker image prune -f'
         }
     }
 }
