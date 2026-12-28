@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<form method="post" class="card" novalidate>
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Email <input type="email" name="email" id="email" value="{{ email }}"></label>
+  <label>Password <input type="password" name="password" id="password"></label>
+  <button id="submit">Log in</button>
+  <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</form>
+{% endblock %}

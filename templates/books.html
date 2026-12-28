@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}My books{% endblock %}
+{% block content %}
+<div class="row">
+  <h1>My books</h1>
+  <a class="button" id="add-book" href="{{ url_for('new_book') }}">Add book</a>
+</div>
+<form method="get" class="row filters">
+  <input name="q" id="q" value="{{ q }}" placeholder="Search title or author">
+  <select name="status" id="filter-status">
+    <option value="">All statuses</option>
+    {% for s in statuses %}<option {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button id="search">Search</button>
+</form>
+<p id="count">{{ books|length }} book{{ '' if books|length == 1 else 's' }}</p>
+{% if books %}
+<table id="books">
+  <thead><tr><th>Title</th><th>Author</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for book in books %}
+    <tr>
+      <td class="title">{{ book.title }}</td>
+      <td class="author">{{ book.author }}</td>
+      <td class="status">{{ book.status }}</td>
+      <td class="actions">
+        <a class="edit" href="{{ url_for('edit_book', book_id=book.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('delete_book', book_id=book.id) }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="delete ghost">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p id="empty" class="card">No books found.</p>
+{% endif %}
+{% endblock %}
